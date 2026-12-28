@@ -1,31 +1,39 @@
 # LampSeeker
 
-**AI Agent / Knowledge Graphs · CAD & 3D Tooling · SLAM, Guidance & Embedded Prototyping.**  
-모델·온톨로지·임베디드 코드를 한 파이프라인으로 묶어 시뮬레이션과 하드웨어 경계에서 실제로 검증합니다.
+**물리 기반 3D 시뮬레이션과 비전·제어 알고리즘을 설계하고, 그 위에 MARL과 온톨로지 기반 상황 인지를 결합하는 자율 시스템 개발자입니다.**  
+*Developing Autonomous Systems through 3D Physics Simulation, Vision-based GNC, and Ontology-augmented MARL.*
 
 | Swarm Launch (UE 5.8 · Seoul) | HMARL Tactical Policy & Intercept |
 | :---: | :---: |
 | ![Arsenal Bird launching 24 drones over Seoul with clean HMARL policy HUD](assets/takeoff.webp) | ![Live missile approach and HMARL multi-agent drone interception over the Han River](assets/intercept.webp) |
 
-*Click either clip to view full size · Live HD video & interactive Three.js + `core.wasm` sandbox: [lampseeker.github.io](https://lampseeker.github.io/)*
+*클릭하면 원본 크기로 확대됩니다 · 실시간 영상 & Three.js + `core.wasm` 샌드박스: [lampseeker.github.io](https://lampseeker.github.io/)*
+
+---
+
+## Focus
+
+- **3D Simulation & GNC** — 유도·제어(Vector PNG / TPNG / APN), 6-DOF 동역학, 센서 지연·노이즈·차폐를 반영한 폐루프 시뮬레이터(UE 5.8, Three.js/`core.wasm`)와 임베디드 C++20 정적 메모리 코어를 설계·검증합니다.
+- **Vision & State Estimation** — 광각 카메라(OV5647 `160°` / `33 ms`) 기반 탐지·추적(`OC-SORT`), `SE₂(3)` InEKF 상태 추정, 키프레임 `RTAB-Map` SLAM 파이프라인을 구축합니다.
+- **MARL & Ontology-Driven Decision** — 다중 에이전트 강화학습(`HMARL`)과 RDF/TTL 지식 그래프·시맨틱 모델링을 결합해, 상태 추상화·역할 할당·고장/안전 규칙 검증이 가능한 의사결정 구조를 연구합니다.
 
 ---
 
 ## At a Glance
 
-- **Active systems (4):** `cad-assembly-explorer` · `TEST_Guidance` · `WorldGraph` · `ReconDrone`
-- **Embedded & Flight:** `C++20` 정적 메모리 코어 (`OCSORTCore` 46.2 KB, 힙 할당 0), `921600 bps` UART1 (`CRC16-CCITT`), ESP-IDF v5.5.7 QEMU 검증 완료 (`Bench` / `Sim` — 실물 보드 주기·비행 시험 예정)
-- **SLAM & Recon:** Unreal Engine 5.8 + RTAB-Map keyframe SLAM + Protobuf/TCP 브리지 (`Sim` — M1~M5 단계 검증 기록)
-- **CAD & Knowledge:** SPEAR 조립체 69개 부품 / 62개 고유 메시, RDF TTL 온톨로지 + `sqlite-vec` 35차원 형상 검색 + NASA `fmdtools` 고장 전파 (`Bench` — 로컬 프로토타입 검증)
+- **Active systems (5):** `SkyCarrier` · `TEST_Guidance` · `ReconDrone` · `cad-assembly-explorer` · `WorldGraph`
+- **Multi-Agent & GNC (`SkyCarrier`):** UE 5.8 서울 상공 모함·군집 HMARL, 통신 단절·재합류 `1,024 / 1,024` (평균 `2.71 s`, 최소 여유 `17.62 m`), 항모 1:1 승률 `81%` (`Sim` / `Verified`)
+- **Embedded Interceptor (`TEST_Guidance`):** C++20 정적 코어(`OCSORTCore` 46.2 KB, 힙 `0 B`), `921600 bps` UART1 (`CRC16-CCITT`), ESP-IDF v5.5.7 QEMU `3,223 µs` / 스택 여유 `5,340 B`, `float` vs `double` 오차 `2e-6 m/s²` (`Sim` / `Bench`)
+- **SLAM & Semantic Graphs:** UE 5.8 + `RTAB-Map` SLAM(`M1–M5` 검증), SPEAR 69부품 RDF/TTL 온톨로지 + `sqlite-vec` 35차원 형상 검색 + NASA `fmdtools` 고장 전파 (`Bench`)
 
 ---
 
 ## Pipeline
 
 ```text
-CAD / Sensor Data  →  Index, Ontology & SLAM  →  Simulation / Web Viewer / MCU
-  (FreeCAD · RGB-D     (TTL · sqlite-vec ·        (Three.js · core.wasm · UE 5.8 ·
-   · OV5647 · RSS)      RTAB-Map · InEKF)          XIAO ESP32-S3 · Grove AI V2)
+3D Sim & Sensor Data  →  Vision, SLAM & Ontology  →  GNC & MARL Decision  →  Viewer / MCU
+ (UE 5.8 · OV5647 ·       (OC-SORT · InEKF ·          (PNG/APN · HMARL ·     (XIAO ESP32-S3 ·
+  FreeCAD · RSS)           RTAB-Map · TTL / Graph)     Safety Guardrails)     Three.js · AR)
 ```
 
 ---
@@ -34,18 +42,19 @@ CAD / Sensor Data  →  Index, Ontology & SLAM  →  Simulation / Web Viewer / M
 
 | Repository | Summary | Core Stack | Status / Evidence |
 | :--- | :--- | :--- | :--- |
-| [cad-assembly-explorer](https://github.com/LampSeeker/cad-assembly-explorer) | FreeCAD 조립체를 TTL 온톨로지·형상 인덱스·FCL 간섭 검사·고장 전파 시뮬레이션으로 탐색하는 3D 웹 뷰어 | Python, `ontology.ttl` / `faults.ttl`, `shape_index.py` (`sqlite-vec`), `fault_simulation.py` (`fmdtools`), Three.js (`web/*`) | **Bench** · [`docs/fault-playback.png`](https://github.com/LampSeeker/cad-assembly-explorer/blob/main/docs/fault-playback.png) · SPEAR 69 parts / 62 meshes, XIAO +1 mm 간섭 계산 (`2.409 → 1.424 mm`) |
-| [TEST_Guidance](https://github.com/LampSeeker/TEST_Guidance) | 온보드 비전(OV5647 160° + Grove AI V2) → XIAO ESP32-S3 정적 C++20 코어(OC-SORT · InEKF · 3D PNG/APN) 자율 요격 및 멀티 에이전트 비행 실험실 | C++20 (`-fno-exceptions`), Eigen3, ESP-IDF v5.5.7, UART1 `921600 bps`, Three.js + `core.wasm`, UE 5.8 SkyCarrier | **Sim / Bench** · QEMU `3,223 µs` / 스택 여유 `5,340 B` / 힙 `0 B`, `float` vs `double` 오차 `2e-6 m/s²`, UE 편대 재합류 `1,024 / 1,024` (`TODO: public 전환 및 기본 브랜치 머지 확인`) |
-| [WorldGraph](https://github.com/LampSeeker/WorldGraph) | 출처·시간·판본을 보존하는 세계 지식 분석 작업실. 문서 분할 추출·원문 검증 격리·조건부 자동 채택 파이프라인 | Python 3.12 (`uv`), PostgreSQL + PostGIS + 1024-dim DiskANN, FastAPI, Docker Compose | **Sim / Local** · `extract-v3.1` 파이프라인 및 로컬 DB/API 검증 (`TODO: public 전환 및 데모 캡처 링크`) |
-| [ReconDrone](https://github.com/LampSeeker/ReconDrone) | UE 5.8 기반 하이브리드 정찰·SLAM 모노레포. 온보드 YOLO 분할·추적·키프레임 업링크 → 지상 PC RTAB-Map SLAM → AR 점군 표시 | Unreal Engine 5.8, Python, YOLO, RTAB-Map (Docker / TCP `46830`), Protobuf | **Sim / Verified (M1–M5)** · 자율비행 1단계 및 수동/자동 모드 검증 기록 (`TODO: public 전환 및 대표 캡처 링크`) |
+| [SkyCarrier](https://github.com/LampSeeker/SkyCarrier) | UE 5.8 서울 상공 아스널 버드·군집 HMARL, 편대 통신 단절·재합류 및 1:1 항모전 시뮬레이터 | Unreal Engine 5.8, C++20, Cesium, HMARL, `F6` 드론 추격 캠 | **Sim / Verified** · 편대 재합류 `1,024/1,024`, 항모전 승률 `81%` *(분리 완료 · 푸시 예정)* |
+| [TEST_Guidance](https://github.com/LampSeeker/TEST_Guidance) | 온보드 비전(OV5647 `160°` + Grove AI V2) → XIAO ESP32-S3 정적 C++20 코어 자율 요격 파이프라인 | C++20 (`-fno-exceptions`), Eigen3, ESP-IDF v5.5.7, UART1 `921600 bps`, Three.js + `core.wasm` | **Sim / Bench** · QEMU `3,223 µs`, 스택 여유 `5,340 B`, 힙 `0 B`, `float`/`double` 오차 `2e-6` |
+| [ReconDrone](https://github.com/LampSeeker/ReconDrone) | UE 5.8 기반 하이브리드 정찰·SLAM 모노레포. 온보드 YOLO 분할·키프레임 업링크 → 지상 PC RTAB-Map SLAM → AR 점군 | Unreal Engine 5.8, Python, YOLO, RTAB-Map (TCP `46830`), Protobuf | **Sim / Verified (M1–M5)** · 자율비행 1단계 및 수동/자동 모드 검증 |
+| [cad-assembly-explorer](https://github.com/LampSeeker/cad-assembly-explorer) | FreeCAD 조립체를 RDF/TTL 온톨로지·형상 인덱스·FCL 간섭 검사·고장 전파로 탐색하는 3D 웹 뷰어 | Python, `ontology.ttl` / `faults.ttl`, `sqlite-vec`, `fmdtools`, Three.js | **Bench** · [`fault-playback.png`](https://github.com/LampSeeker/cad-assembly-explorer/blob/main/docs/fault-playback.png) · SPEAR 69 parts / 62 meshes |
+| [WorldGraph](https://github.com/LampSeeker/WorldGraph) | 출처·시간·판본을 보존하는 세계 지식 그래프 분석 작업실 (분할 추출·검증 격리·조건부 채택) | Python 3.12 (`uv`), PostgreSQL + PostGIS + DiskANN, FastAPI, Docker | **Sim / Local** · `extract-v3.1` 파이프라인 검증 |
 
-> **상태 표기 기준:** `Sim` = 시뮬레이션/QEMU/로컬 테스트 검증 · `Bench` = 프로토타입 앱/데이터셋 실행 검증 · `Verified` = 단계별 회귀/문서화 완료. 실물 비행 시험이나 외부 운영 승인 단계가 아닌 항목은 그렇게 표시합니다.
+> **상태 기준:** `Sim` = 시뮬레이션/QEMU/로컬 테스트 · `Bench` = 프로토타입 실행 측정 · `Verified` = 단계별 회귀/문서화 완료.
 
 ---
 
 ## Start Here
 
-| Explore Viewer | Graph & CAD | Embedded / Drone | Notes & Blog |
+| Live Sandbox | GNC & MARL | SLAM & Vision | Ontology & Notes |
 | :--- | :--- | :--- | :--- |
-| [lampseeker.github.io](https://lampseeker.github.io) | [cad-assembly-explorer](https://github.com/LampSeeker/cad-assembly-explorer) | [TEST_Guidance](https://github.com/LampSeeker/TEST_Guidance) | [Daily Lab Notes](https://lampseeker.github.io) |
-| [3D 유도 샌드박스](https://lampseeker.github.io/demos/guidance/) (Three.js + `core.wasm`) | 온톨로지·형상 검색·결함 전파 3D 탐색기 | XIAO ESP32-S3 · Grove AI V2 · UE 5.8 SkyCarrier · [ReconDrone](https://github.com/LampSeeker/ReconDrone) | 작업 기록 및 설계 메모 |
+| [lampseeker.github.io](https://lampseeker.github.io/) | [SkyCarrier](https://github.com/LampSeeker/SkyCarrier) · [TEST_Guidance](https://github.com/LampSeeker/TEST_Guidance) | [ReconDrone](https://github.com/LampSeeker/ReconDrone) | [cad-assembly-explorer](https://github.com/LampSeeker/cad-assembly-explorer) · [WorldGraph](https://github.com/LampSeeker/WorldGraph) |
+| Three.js + `core.wasm` 요격 샌드박스 & 영상 | UE 5.8 군집 HMARL · XIAO ESP32-S3 유도 코어 | UE 5.8 + RTAB-Map SLAM · AR 점군 | RDF/TTL 온톨로지 · 지식 그래프 · 작업 기록 |
