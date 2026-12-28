@@ -7,7 +7,7 @@
 | :---: | :---: |
 | ![Arsenal Bird launching 24 drones over Seoul with clean HMARL policy HUD](assets/takeoff.webp) | ![Live missile approach and HMARL multi-agent drone interception over the Han River](assets/intercept.webp) |
 
-*클릭하면 원본 크기로 확대됩니다 · 실시간 영상 & Three.js + `core.wasm` 샌드박스: [lampseeker.github.io](https://lampseeker.github.io/)*
+*클릭하면 원본 크기로 확대됩니다 · 실시간 영상 & Three.js + `core.wasm` 샌드박스: [lampseeker-github-io.pages.dev/demos/guidance/](https://lampseeker-github-io.pages.dev/demos/guidance/)*
 
 ---
 
