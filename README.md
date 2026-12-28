@@ -5,9 +5,9 @@
 
 | Swarm Launch (UE 5.8 · Seoul) | HMARL Tactical Policy & Intercept |
 | :---: | :---: |
-| <a href="https://lampseeker.github.io/"><img src="assets/takeoff.webp" alt="Arsenal Bird launching 24 drones over Seoul with clean HMARL policy HUD" width="100%"></a> | <a href="https://lampseeker.github.io/"><img src="assets/intercept.webp" alt="Live missile approach and HMARL multi-agent drone interception over the Han River" width="100%"></a> |
+| ![Arsenal Bird launching 24 drones over Seoul with clean HMARL policy HUD](assets/takeoff.webp) | ![Live missile approach and HMARL multi-agent drone interception over the Han River](assets/intercept.webp) |
 
-*Click either clip to watch HD video and try the live Three.js + `core.wasm` 3D interception sandbox at [lampseeker.github.io](https://lampseeker.github.io/).*
+*Click either clip to view full size · Live HD video & interactive Three.js + `core.wasm` sandbox: [lampseeker.github.io](https://lampseeker.github.io/)*
 
 ---
 
