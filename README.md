@@ -3,11 +3,11 @@
 **AI Agent / Knowledge Graphs · CAD & 3D Tooling · SLAM, Guidance & Embedded Prototyping.**  
 모델·온톨로지·임베디드 코드를 한 파이프라인으로 묶어 시뮬레이션과 하드웨어 경계에서 실제로 검증합니다.
 
-<a href="https://lampseeker.github.io/demos/guidance/">
-  <img src="assets/drone-banner.jpg" alt="Rotating Three.js 3D drone viewer preview — click to open live interactive demos at lampseeker.github.io" width="100%">
+<a href="https://lampseeker.github.io/">
+  <img src="assets/drone-banner.webp" alt="SkyCarrier (Unreal Engine 5.8) Arsenal Bird 24-drone swarm drop — click to watch and try the live 3D interception sandbox at lampseeker.github.io" width="100%">
 </a>
 
-<!-- TODO: Three.js 드론 회전 뷰어를 녹화해 assets/drone-banner.webp 로 저장하세요. (예: 1280x420, 6~10초 루프 WebP) -->
+<!-- Animated Arsenal Bird banner (0.94 MB WebP). Click opens lampseeker.github.io with hero video + live Three.js interception sandbox. -->
 
 ---
 
