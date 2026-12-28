@@ -3,8 +3,8 @@
 **AI Agent / Knowledge Graphs · CAD & 3D Tooling · SLAM, Guidance & Embedded Prototyping.**  
 모델·온톨로지·임베디드 코드를 한 파이프라인으로 묶어 시뮬레이션과 하드웨어 경계에서 실제로 검증합니다.
 
-<a href="https://lampseeker.github.io">
-  <img src="assets/drone-banner.webp" alt="Rotating Three.js 3D drone viewer preview — click to open live interactive demos at lampseeker.github.io" width="100%">
+<a href="https://lampseeker.github.io/demos/guidance/">
+  <img src="assets/drone-banner.jpg" alt="Rotating Three.js 3D drone viewer preview — click to open live interactive demos at lampseeker.github.io" width="100%">
 </a>
 
 <!-- TODO: Three.js 드론 회전 뷰어를 녹화해 assets/drone-banner.webp 로 저장하세요. (예: 1280x420, 6~10초 루프 WebP) -->
@@ -48,4 +48,4 @@ CAD / Sensor Data  →  Index, Ontology & SLAM  →  Simulation / Web Viewer / M
 | Explore Viewer | Graph & CAD | Embedded / Drone | Notes & Blog |
 | :--- | :--- | :--- | :--- |
 | [lampseeker.github.io](https://lampseeker.github.io) | [cad-assembly-explorer](https://github.com/LampSeeker/cad-assembly-explorer) | [TEST_Guidance](https://github.com/LampSeeker/TEST_Guidance) | [Daily Lab Notes](https://lampseeker.github.io) |
-| Three.js / WASM 인터랙티브 데모 (`TODO: 드론 뷰어 · 유도 샌드박스 하위 경로 연결`) | 온톨로지·형상 검색·결함 전파 3D 탐색기 | XIAO ESP32-S3 · Grove AI V2 · UE 5.8 SkyCarrier · [ReconDrone](https://github.com/LampSeeker/ReconDrone) | 작업 기록 및 설계 메모 |
+| [3D 유도 샌드박스](https://lampseeker.github.io/demos/guidance/) (Three.js + `core.wasm`) | 온톨로지·형상 검색·결함 전파 3D 탐색기 | XIAO ESP32-S3 · Grove AI V2 · UE 5.8 SkyCarrier · [ReconDrone](https://github.com/LampSeeker/ReconDrone) | 작업 기록 및 설계 메모 |
