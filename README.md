@@ -3,11 +3,11 @@
 **AI Agent / Knowledge Graphs · CAD & 3D Tooling · SLAM, Guidance & Embedded Prototyping.**  
 모델·온톨로지·임베디드 코드를 한 파이프라인으로 묶어 시뮬레이션과 하드웨어 경계에서 실제로 검증합니다.
 
-<a href="https://lampseeker.github.io/">
-  <img src="assets/drone-banner.webp" alt="SkyCarrier (Unreal Engine 5.8) Arsenal Bird 24-drone swarm drop — click to watch and try the live 3D interception sandbox at lampseeker.github.io" width="100%">
-</a>
+| Swarm Launch (UE 5.8 · Seoul) | HMARL Tactical Policy & Intercept |
+| :---: | :---: |
+| <a href="https://lampseeker.github.io/"><img src="assets/takeoff.webp" alt="Arsenal Bird launching 24 drones over Seoul with clean HMARL policy HUD" width="100%"></a> | <a href="https://lampseeker.github.io/"><img src="assets/intercept.webp" alt="Live missile approach and HMARL multi-agent drone interception over the Han River" width="100%"></a> |
 
-<!-- Animated Arsenal Bird banner (0.94 MB WebP). Click opens lampseeker.github.io with hero video + live Three.js interception sandbox. -->
+*Click either clip to watch HD video and try the live Three.js + `core.wasm` 3D interception sandbox at [lampseeker.github.io](https://lampseeker.github.io/).*
 
 ---
 
